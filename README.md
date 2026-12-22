@@ -3,7 +3,7 @@
 **MGT 690 Independent Study, Fall 2026 · Yale School of Management and Department of Computer Science, Yale University**
 Neeharika (Neeha) Hemrajani · Advisor: Professor Sohee Park · Final report submitted 22 December 2026
 
-Wearables increasingly monitor health far from a clinician: at home, in rural care and in space. Monitoring only helps if it can tell when a person's body has changed, and ideally warn before it does. This study asks how far per-person models get on three jobs that look progressively further ahead (knowing a person's normal level, spotting a change, forecasting it), and what each step of personalisation costs.
+Wearables increasingly monitor health far from a clinician: at home, in rural care and in space. Monitoring only helps if it can tell when a person's body has changed, and ideally warn before it does. Monitoring involves three jobs that look progressively further ahead: knowing a person's normal level, spotting a change, and forecasting it. This study tackles the first job. It asks how far per-person models get at estimating each person's heart rate from wrist PPG, and what each step of personalisation costs.
 
 **Read the work:** [final report (PDF)](report/IS-Final-Report-Neeha-Hemrajani.pdf) · [poster (PDF)](report/IS-Poster-Neeha-Hemrajani.pdf)
 
@@ -12,11 +12,11 @@ Wearables increasingly monitor health far from a clinician: at home, in rural ca
 | | Error per person (BPM) |
 |---|---|
 | Shared model, no personal data | 12.5 |
-| + one free number: the watch's own resting reading in the first 10 minutes, no labels | **8.7** |
+| + free baseline: the watch's own sitting reading in the first 10 minutes, no labels | **8.7** |
 | + 20 minutes of chest-strap labels (per-person model) | 7.0 |
 | MOMENT foundation model + free baseline + per-person head, 40 minutes of labels | **7.1** |
 
-* **One free number does most of the work.** For the simple model, the label-free resting baseline gives 69% of the gain available with 20 minutes of labels (72% when labels come only from earlier in the day).
+* **The free baseline does most of the work.** For the simple model, the label-free resting baseline gives 69% of the gain available with 20 minutes of labels (72% when labels come only from earlier in the day).
 * **A few minutes of labels hurt.** With 1 to 2 minutes, every labelled method is worse than none; labels pay only past about 5 minutes.
 * **PaPaGei:** a 513-number per-person head matches LoRA and full fine-tuning (about 5 million weights). Given the same inputs as the simple model, its embedding adds no clear gain (+0.4 BPM, interval includes zero).
 * **MOMENT** (about 385 million parameters): its embedding adds a small, detectable gain (+0.9 BPM, 95% interval 0.1 to 1.7), the free step matters less (22% of the gain) and labels matter more. How much personalisation pays depends on the representation.
@@ -29,14 +29,12 @@ Wearables increasingly monitor health far from a clinician: at home, in rural ca
 | H2 | Labels and more flexible personalisation add a worthwhile gain on top | Partly: +1.8 BPM at 20 minutes, but only past about 5 minutes, and 69 to 72% of the total gain is free |
 | H3 | Personalising PaPaGei beats the simple model on the same inputs | Not supported: +0.4 (P) and +0.2 (S) BPM, intervals include zero |
 | H3b | MOMENT does better than PaPaGei on the same test | Supported, modestly: +0.9 BPM over the simple model, interval 0.1 to 1.7, 15 people |
-| H4 | A personal baseline catches real events better than a population rule (CPSC 1710) | Supported across people: 46% vs 25% of 24 COVID-19 onsets in 23 people, p = 0.006; in one person's WHOOP data 35% vs 26%, interval reaches zero |
-| H5 | An early change forecasts the size of a later change (CPSC 1100, with Alison Yee) | Not supported for the planned early window; one later signal in NASA bed rest did not replicate in illness |
 
-The COVID-19 test uses the Stanford COVID-19 wearables data (Mishra et al., 2020): 119 people set the population line; of 32 infected people with symptom-onset dates, 23 had at least 35 nights of data before onset (24 onsets). The companion studies on spotting change (CPSC 1710) and forecasting change (CPSC 1100) are in separate repositories.
+**Scope.** This study is about the first job, knowing each person's normal level. Spotting change and forecasting change were studied in separate course projects (CPSC 1710 and CPSC 1100). They are not part of this independent study and are only cited in the report as related work.
 
 ## What comes next (Spring 2027)
 
-The next term moves to the open problem this report identifies: forecasting change before it happens. The centrepiece is an **open benchmark for per-person forecasting with wearable data**, designed for remote and spaceflight health monitoring, where no clinician is nearby and no population norm fits each crew member. Methods will be scored on lead time against false alarms, as this term scored cost against accuracy. By May 2027 the aim is to release the benchmark and its per-person evaluation toolkit in this repository and to submit a single paper combining the three studies for peer review.
+The next term moves to the open problem this report identifies: forecasting change before it happens. The centrepiece is an **open benchmark for per-person forecasting with wearable data**, designed for remote and spaceflight health monitoring, where no clinician is nearby and no population norm fits each crew member. Methods will be scored on lead time against false alarms, as this term scored cost against accuracy. By May 2027 the aim is to release the benchmark and its per-person evaluation toolkit in this repository and to submit a paper for peer review. Any use of the separate course projects will be cited, as in the report.
 
 ## Repository layout
 
