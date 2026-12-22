@@ -30,3 +30,7 @@ log/*.md
 # MOMENT extraction runs in its own environment: momentfm pulls a transformers
 # stack that must not be allowed near the pinned pyPPG/biobss install.
 venv-moment/
+
+# Local agent instructions (kept private)
+CLAUDE.md
+AGENTS.md

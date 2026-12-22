@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Can Per-Person Models Predict Changes in Health? Knowing a person's level, spotting a change and forecasting it with wearable data"
+type: report
+authors:
+  - family-names: Hemrajani
+    given-names: Neeharika
+    affiliation: "Yale School of Management, Yale University"
+date-released: 2026-12-22
+version: "fall-2026-final"
+repository-code: "https://github.com/nhemrajani/ppg-personalisation"
+license: MIT
+abstract: >-
+  MGT 690 Independent Study final report (Fall 2026, advisor Professor Sohee Park).
+  Measures how much per-person adaptation of wearable heart-rate models adds over a
+  free personal baseline, from one label-free number per person to full fine-tuning
+  of the PaPaGei foundation model, with a comparison to MOMENT, and places the result
+  alongside companion studies on spotting and forecasting change.
