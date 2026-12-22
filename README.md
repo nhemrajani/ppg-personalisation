@@ -14,7 +14,7 @@ Wearables increasingly monitor health far from a clinician: at home, in rural ca
 | Shared model, no personal data | 12.5 |
 | + free baseline: the watch's own sitting reading in the first 10 minutes, no labels | **8.7** |
 | + 20 minutes of chest-strap labels (per-person model) | 7.0 |
-| MOMENT foundation model + free baseline + per-person head, 40 minutes of labels | **7.1** |
+| MOMENT foundation model + free baseline + per-person head, 40 minutes of labels | **7.1** (best foundation model) |
 
 * **The free baseline does most of the work.** For the simple model, the label-free resting baseline gives 69% of the gain available with 20 minutes of labels (72% when labels come only from earlier in the day).
 * **A few minutes of labels hurt.** With 1 to 2 minutes, every labelled method is worse than none; labels pay only past about 5 minutes.
@@ -34,7 +34,7 @@ Wearables increasingly monitor health far from a clinician: at home, in rural ca
 
 ## What comes next (Spring 2027)
 
-The next term moves to the open problem this report identifies: forecasting change before it happens. The centrepiece is an **open benchmark for per-person forecasting with wearable data**, designed for remote and spaceflight health monitoring, where no clinician is nearby and no population norm fits each crew member. Methods will be scored on lead time against false alarms, as this term scored cost against accuracy. By May 2027 the aim is to release the benchmark and its per-person evaluation toolkit in this repository and to submit a paper for peer review. Any use of the separate course projects will be cited, as in the report.
+The next term moves to the open problem this report identifies: forecasting change before it happens. The centrepiece is an **open benchmark for per-person forecasting with wearable data**, designed for remote and spaceflight health monitoring, where no clinician is nearby and no population norm fits each crew member. Methods will be scored on lead time against false alarms, as this term scored cost against accuracy. Space suits this work because crews are tiny and highly selected (so population norms fit poorly), resources are scarce (so a label-free, one-number method is valuable) and every mission has a long pre-flight period for recording a baseline. It fits NASA's Human Research Program and TRISH calls on remote crew health monitoring. By May 2027 the aim is to release the benchmark and its per-person evaluation toolkit in this repository and to submit a paper for peer review. Any use of the separate course projects will be cited, as in the report.
 
 ## Repository layout
 
