@@ -72,6 +72,6 @@ See [CITATION.cff](CITATION.cff). Hemrajani, N. (2026). *Can per-person models p
 
 ## Use of AI
 
-Claude (Anthropic) was used as a coding agent to build and run the notebooks and to help draft text. The research questions, the redesign, the comparisons and the conclusions are the author's; every number is produced by notebook code from the data.
+Claude (Anthropic) was used as a coding agent to support building and running the notebooks in this study. 
 
-Drafted by Claude (Anthropic), based on the direction of Neeharika Hemrajani.
+
